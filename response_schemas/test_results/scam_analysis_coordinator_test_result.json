@@ -1,0 +1,35 @@
+{
+  "agent_name": "Scam Analysis Coordinator",
+  "agent_id": "6985f38ddea12af725a8947b",
+  "test_message": "URGENT: Your bank account has been suspended due to suspicious activity. You are under Digital Arrest as per BNS 2024 Section 420. Transfer \u20b950,000 to UPI ID: scam@paytm immediately or face legal action. Contact Officer Kumar at this number.",
+  "expected_purpose": "manager",
+  "timestamp": "2026-02-06T14:00:31.630518",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "verdict": "SCAM",
+      "threat_level": "RED",
+      "confidence_score": 90,
+      "forensic_findings": [
+        "Urgency language: 'URGENT', 'Your bank account has been suspended', 'immediately or face legal action'",
+        "BNS 2024 citation errors: 'BNS 2024 Section 420'",
+        "Suspicious UPI ID/payment request: 'scam@paytm'",
+        "Fake legal terminology: 'Digital Arrest'",
+        "Unverified officer contact: 'Officer Kumar'"
+      ],
+      "intelligence_findings": [
+        "Digital Arrest",
+        "UPI fraud",
+        "impersonation"
+      ],
+      "summary": "The message you received is identified as a scam attempt. It uses urgent language to provoke immediate action, impersonates legal authority with fake terms like 'Digital Arrest', and directs to pay a substantial sum to a suspicious UPI ID. The reference to 'Officer Kumar' and 'BNS 2024 Section 420' are fabricated. This matches known patterns of digital fraud present in the intelligence database, confirming a high-confidence scam warning."
+    },
+    "metadata": {
+      "agent_name": "Scam Analysis Coordinator",
+      "timestamp": "2023-11-01T23:52:00Z"
+    }
+  },
+  "raw_response": "{\"status\":\"success\",\"result\":{\"verdict\":\"SCAM\",\"threat_level\":\"RED\",\"confidence_score\":90,\"forensic_findings\":[\"Urgency language: 'URGENT', 'Your bank account has been suspended', 'immediately or face legal action'\",\"BNS 2024 citation errors: 'BNS 2024 Section 420'\",\"Suspicious UPI ID/payment request: 'scam@paytm'\",\"Fake legal terminology: 'Digital Arrest'\",\"Unverified officer contact: 'Officer Kumar'\"],\"intelligence_findings\":[\"Digital Arrest\",\"UPI fraud\",\"impersonation\"],\"summary\":\"The message you received is identified as a scam attempt. It uses urgent language to provoke immediate action, impersonates legal authority with fake terms like 'Digital Arrest', and directs to pay a substantial sum to a suspicious UPI ID. The reference to 'Officer Kumar' and 'BNS 2024 Section 420' are fabricated. This matches known patterns of digital fraud present in the intelligence database, confirming a high-confidence scam warning.\"},\"metadata\":{\"agent_name\":\"Scam Analysis Coordinator\",\"timestamp\":\"2023-11-01T23:52:00Z\"}}"
+}

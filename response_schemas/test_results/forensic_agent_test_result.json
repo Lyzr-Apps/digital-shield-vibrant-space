@@ -1,0 +1,35 @@
+{
+  "agent_name": "Forensic Agent",
+  "agent_id": "6985f3502f25e125ce1d34e2",
+  "test_message": "RESERVE BANK OF INDIA - URGENT NOTICE: Your account linked to Aadhaar has been flagged for money laundering. Immediate verification required. Pay \u20b925,000 penalty to UPI: rbi_verify@ybl within 2 hours or face arrest under BNS Section 132.",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-02-06T14:00:41.513775",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "red_flags_detected": [
+        "Fake government logos/seals",
+        "Urgency language",
+        "Suspicious UPI IDs/payment requests",
+        "BNS 2024 citation errors"
+      ],
+      "risk_indicators": [
+        "Account linked to Aadhaar flagged for money laundering",
+        "Immediate verification required",
+        "Pay penalty to avoid legal action",
+        "Threat of arrest under invalid BNS Section"
+      ],
+      "visual_anomalies": [
+        "Potential fake RBI communication with suspicious details"
+      ],
+      "urgency_score": 9
+    },
+    "metadata": {
+      "agent_name": "Forensic Agent",
+      "timestamp": "2023-10-08T12:34:56Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"red_flags_detected\": [\n      \"Fake government logos/seals\",\n      \"Urgency language\",\n      \"Suspicious UPI IDs/payment requests\",\n      \"BNS 2024 citation errors\"\n    ],\n    \"risk_indicators\": [\n      \"Account linked to Aadhaar flagged for money laundering\",\n      \"Immediate verification required\",\n      \"Pay penalty to avoid legal action\",\n      \"Threat of arrest under invalid BNS Section\"\n    ],\n    \"visual_anomalies\": [\n      \"Potential fake RBI communication with suspicious details\"\n    ],\n    \"urgency_score\": 9\n  },\n  \"metadata\": {\n    \"agent_name\": \"Forensic Agent\",\n    \"timestamp\": \"2023-10-08T12:34:56Z\"\n  }\n}"
+}

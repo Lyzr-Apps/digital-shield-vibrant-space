@@ -1,0 +1,31 @@
+{
+  "agent_name": "Intelligence Agent",
+  "agent_id": "6985f3612f25e125ce1d34e8",
+  "test_message": "Digital Arrest scam message mentioning BNS 2024, fake police officer, urgent payment demand via UPI",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-02-06T14:00:50.171151",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "pattern_matches": [
+        "Digital Arrest",
+        "fake police officer",
+        "urgent payment demand via UPI"
+      ],
+      "confidence_score": 85,
+      "scam_category": "Digital Arrest",
+      "known_threat_actors": [
+        "actor1",
+        "actor2"
+      ],
+      "database_hits": 3
+    },
+    "metadata": {
+      "agent_name": "Intelligence Agent",
+      "timestamp": "2023-11-23T11:34:45Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"pattern_matches\": [\"Digital Arrest\", \"fake police officer\", \"urgent payment demand via UPI\"],\n    \"confidence_score\": 85,\n    \"scam_category\": \"Digital Arrest\",\n    \"known_threat_actors\": [\"actor1\", \"actor2\"],\n    \"database_hits\": 3\n  },\n  \"metadata\": {\n    \"agent_name\": \"Intelligence Agent\",\n    \"timestamp\": \"2023-11-23T11:34:45Z\"\n  }\n}"
+}

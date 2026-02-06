@@ -1,0 +1,68 @@
+{
+  "agent_name": "response_agent",
+  "agent_id": "6985f376be25d4e8c204522a",
+  "agent_purpose": "assistant",
+  "description": "Independent agent that generates cybercrime reports and action recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "cybercrime_report": "string",
+      "action_checklist": [
+        "string"
+      ],
+      "urgency_level": "string",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "cybercrime_report": "To Whom It May Concern,\n\nSubject: Formal Complaint of Cybercrime\n\nDate: [Insert Date]\n\nI hereby wish to formally report an incident of cybercrime that has occurred. The nature of this incident falls under the category of a scam, with a verified threat level of [insert threat level].\n\nIncident Details:\n- Date of Occurrence: [Insert Date]\n- Time of Occurrence: [Insert Time]\n- Location: [Insert Location]\n- Description: [Detailed description of the incident]\n\nEvidence Summary:\n- Digital evidence, including [e.g., email headers, chat logs], has been collected and preserved.\n- Screenshots and transaction records are available upon request.\n\nLegal Provisions:\n- Under applicable laws pertaining to cybercrime, including [list relevant laws and provisions], this incident constitutes a serious offense and warrants immediate investigation.\n\nYour prompt attention to this matter is highly appreciated.\n\nSincerely,\n[Your Name]\n[Your Contact Information]",
+      "action_checklist": [
+        "If threat level is RED, immediately contact law enforcement and disconnect affected devices.",
+        "Change all passwords and enable two-factor authentication.",
+        "Monitor financial accounts for unauthorized activity."
+      ],
+      "urgency_level": "RED",
+      "next_steps": [
+        "Reach out to a cybersecurity expert for a thorough system audit.",
+        "Educate yourself on recognizing potential future threats to avoid similar incidents.",
+        "Document all interactions and communications for legal follow-up."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Response Agent",
+      "timestamp": "2023-11-29T10:49:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T14:01:54.033434",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "cybercrime_report": "To Whom It May Concern,\n\nSubject: Formal Complaint of Cybercrime\n\nDate: [Insert Date]\n\nI hereby wish to formally report an incident of cybercrime that has occurred. The nature of this incident falls under the category of a scam, with a verified threat level of [insert threat level].\n\nIncident Details:\n- Date of Occurrence: [Insert Date]\n- Time of Occurrence: [Insert Time]\n- Location: [Insert Location]\n- Description: [Detailed description of the incident]\n\nEvidence Summary:\n- Digital evidence, including [e.g., email headers, chat logs], has been collected and preserved.\n- Screenshots and transaction records are available upon request.\n\nLegal Provisions:\n- Under applicable laws pertaining to cybercrime, including [list relevant laws and provisions], this incident constitutes a serious offense and warrants immediate investigation.\n\nYour prompt attention to this matter is highly appreciated.\n\nSincerely,\n[Your Name]\n[Your Contact Information]",
+      "action_checklist": [
+        "If threat level is RED, immediately contact law enforcement and disconnect affected devices.",
+        "Change all passwords and enable two-factor authentication.",
+        "Monitor financial accounts for unauthorized activity."
+      ],
+      "urgency_level": "RED",
+      "next_steps": [
+        "Reach out to a cybersecurity expert for a thorough system audit.",
+        "Educate yourself on recognizing potential future threats to avoid similar incidents.",
+        "Document all interactions and communications for legal follow-up."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Response Agent",
+      "timestamp": "2023-11-29T10:49:00Z"
+    }
+  }
+}

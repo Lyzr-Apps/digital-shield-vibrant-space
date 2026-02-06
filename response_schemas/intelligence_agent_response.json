@@ -1,0 +1,55 @@
+{
+  "agent_name": "intelligence_agent",
+  "agent_id": "6985f3612f25e125ce1d34e8",
+  "agent_purpose": "assistant",
+  "description": "Sub-agent with RAG that matches messages against known scam patterns in the knowledge base",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "pattern_matches": [
+        "any"
+      ],
+      "confidence_score": "number",
+      "scam_category": "string",
+      "known_threat_actors": [
+        "any"
+      ],
+      "database_hits": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "pattern_matches": [],
+      "confidence_score": 0,
+      "scam_category": "",
+      "known_threat_actors": [],
+      "database_hits": 0
+    },
+    "metadata": {
+      "agent_name": "Intelligence Agent",
+      "timestamp": "2023-10-01T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T14:01:43.723592",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "pattern_matches": [],
+      "confidence_score": 0,
+      "scam_category": "",
+      "known_threat_actors": [],
+      "database_hits": 0
+    },
+    "metadata": {
+      "agent_name": "Intelligence Agent",
+      "timestamp": "2023-10-01T12:00:00Z"
+    }
+  }
+}

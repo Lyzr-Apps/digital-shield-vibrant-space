@@ -1,0 +1,112 @@
+{
+  "workflow_created": true,
+  "agents": {
+    "forensic_agent": {
+      "agent_id": "6985f3502f25e125ce1d34e2",
+      "name": "Forensic Agent",
+      "type": "sub-agent",
+      "status": "active",
+      "response_schema": "response_schemas/forensic_agent_response.json"
+    },
+    "intelligence_agent": {
+      "agent_id": "6985f3612f25e125ce1d34e8",
+      "name": "Intelligence Agent",
+      "type": "sub-agent",
+      "status": "active",
+      "has_knowledge_base": true,
+      "rag_id": "6985f34460cd1fd2d988da4a",
+      "rag_name": "kavachscamintelligencedatabasec7bl",
+      "response_schema": "response_schemas/intelligence_agent_response.json"
+    },
+    "response_agent": {
+      "agent_id": "6985f376be25d4e8c204522a",
+      "name": "Response Agent",
+      "type": "assistant",
+      "status": "active",
+      "response_schema": "response_schemas/response_agent_response.json"
+    },
+    "scam_coordinator": {
+      "agent_id": "6985f38ddea12af725a8947b",
+      "name": "Scam Analysis Coordinator",
+      "type": "manager",
+      "status": "active",
+      "managed_agents": [
+        "6985f3502f25e125ce1d34e2",
+        "6985f3612f25e125ce1d34e8"
+      ],
+      "response_schema": "response_schemas/scam_analysis_coordinator_response.json"
+    }
+  },
+  "knowledge_bases": {
+    "scam_intelligence": {
+      "rag_id": "6985f34460cd1fd2d988da4a",
+      "rag_name": "kavachscamintelligencedatabasec7bl",
+      "description": "Government databases, crowdsourced scam reports, legal templates, media intelligence, and bank/UPI guidelines for pattern matching",
+      "linked_to_agent": "6985f3612f25e125ce1d34e8"
+    }
+  },
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input (Screenshot/Text)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "scam_coordinator",
+        "type": "Agent",
+        "label": "Scam Analysis Coordinator",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "forensic_agent",
+        "type": "Agent",
+        "label": "Forensic Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "intelligence_agent",
+        "type": "Agent",
+        "label": "Intelligence Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "response_agent",
+        "type": "Agent",
+        "label": "Response Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Verdict & Report",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "scam_coordinator"
+      },
+      {
+        "source": "scam_coordinator",
+        "target": "forensic_agent"
+      },
+      {
+        "source": "scam_coordinator",
+        "target": "intelligence_agent"
+      },
+      {
+        "source": "scam_coordinator",
+        "target": "response_agent"
+      },
+      {
+        "source": "response_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "created_at": "2026-02-06T00:00:00.000Z",
+  "last_updated": "2026-02-06T00:00:00.000Z"
+}

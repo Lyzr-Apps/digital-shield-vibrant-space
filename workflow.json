@@ -1,0 +1,111 @@
+{
+  "workflow_name": "Kavach - Digital Sentinel Scam Detection",
+  "description": "Multi-agent system for analyzing suspicious content, detecting scams, and generating cybercrime reports",
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input (Screenshot/Text)",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "scam_coordinator",
+      "type": "Agent",
+      "label": "Scam Analysis Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "6985f38ddea12af725a8947b",
+      "agent_type": "manager"
+    },
+    {
+      "id": "forensic_agent",
+      "type": "Agent",
+      "label": "Forensic Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985f3502f25e125ce1d34e2",
+      "agent_type": "sub-agent"
+    },
+    {
+      "id": "intelligence_agent",
+      "type": "Agent",
+      "label": "Intelligence Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985f3612f25e125ce1d34e8",
+      "agent_type": "sub-agent"
+    },
+    {
+      "id": "response_agent",
+      "type": "Agent",
+      "label": "Response Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985f376be25d4e8c204522a",
+      "agent_type": "assistant"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Verdict & Report",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "scam_coordinator"
+    },
+    {
+      "source": "scam_coordinator",
+      "target": "forensic_agent"
+    },
+    {
+      "source": "scam_coordinator",
+      "target": "intelligence_agent"
+    },
+    {
+      "source": "scam_coordinator",
+      "target": "response_agent"
+    },
+    {
+      "source": "response_agent",
+      "target": "output_node"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "6985f38ddea12af725a8947b",
+      "name": "Scam Analysis Coordinator",
+      "type": "manager",
+      "role": "Scam orchestration coordinator",
+      "model": "gpt-4o",
+      "provider": "openai",
+      "managed_agents": ["6985f3502f25e125ce1d34e2", "6985f3612f25e125ce1d34e8"]
+    },
+    {
+      "agent_id": "6985f3502f25e125ce1d34e2",
+      "name": "Forensic Agent",
+      "type": "sub-agent",
+      "role": "Digital forensic analyst",
+      "model": "gpt-4o",
+      "provider": "openai"
+    },
+    {
+      "agent_id": "6985f3612f25e125ce1d34e8",
+      "name": "Intelligence Agent",
+      "type": "sub-agent",
+      "role": "Scam intelligence analyst",
+      "model": "gpt-4o",
+      "provider": "openai",
+      "has_knowledge_base": true,
+      "rag_id": "6985f34460cd1fd2d988da4a",
+      "rag_name": "kavachscamintelligencedatabasec7bl"
+    },
+    {
+      "agent_id": "6985f376be25d4e8c204522a",
+      "name": "Response Agent",
+      "type": "assistant",
+      "role": "Cybercrime report generator",
+      "model": "gpt-4o",
+      "provider": "openai"
+    }
+  ]
+}
